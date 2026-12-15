@@ -1,0 +1,17 @@
+# Cache
+*.pyc
+__pycache__
+*.log
+
+# Editors
+.vscode
+.DS_Store
+
+# Data, weights and outputs
+datasets/
+checkpoints/
+logs/
+samples/
+toy/runs/
+figures/
+wandb/
