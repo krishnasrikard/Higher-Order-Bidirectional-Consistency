@@ -17,7 +17,7 @@ datasets==5.0.1
 huggingface_hub==1.33.0
 pyarrow==25.0.0
 lmdb==2.3.0
-pillow==12.2.0
+pillow==13.0.0
 numpy==2.4.4
 click==8.5.0
 requests==2.34.2
