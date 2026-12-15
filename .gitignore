@@ -1,0 +1,23 @@
+# Cache
+*.pyc
+__pycache__
+*.log
+
+# LLMs
+.claude
+.vscode
+.llms
+
+# Papers
+*.papers
+.DS_Store
+
+# Notes except theory
+.documents/*
+!.documents/theory/
+
+# Temporary files
+misc/FlowEdit
+
+# Analysis outputs (plots, grids, tables)
+analysis/**/outputs/

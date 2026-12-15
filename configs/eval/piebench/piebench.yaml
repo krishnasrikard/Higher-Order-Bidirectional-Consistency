@@ -1,0 +1,62 @@
+# Basic
+project_name: "Improved-Mean-Flows"
+method_name: "training"
+dataset_name: "piebench"
+experiment_name: "sd3-stock"
+
+# Data
+data:
+    data_dir: "datasets/piebench"
+    feature_dir: "datasets/piebench_sd3"
+    resolution: 512
+
+# Model
+model:
+    model_name: "MF_SD3"
+    model_arguments:
+        pretrained_model_name_or_path: "checkpoints/pretrained_models/stable-diffusion-3-medium-diffusers"
+        lora_rank: 64
+        lora_alpha: 64
+        lora_dropout: 0.0
+        lora_target_modules: [
+            "to_q", "to_k", "to_v", "to_out.0",
+            "proj_in", "proj_out", "proj", "linear",
+            "ff.net.0.proj", "ff.net.2",
+            "linear_1", "linear_2"
+        ]
+        lora_exclude_modules: [
+            "interval_embedder.h_embedder.linear_1",
+            "interval_embedder.h_embedder.linear_2"
+        ]
+        lora_init: "default"
+        timestep_scale: 1000.0
+        base_dtype: "bfloat16"
+        embed_t: False
+        interval_init: "zero"
+        guidance_embed: False
+
+# Sampler
+sampler:
+    sampler_name: "sd3_sampler"
+    sampler_arguments:
+        cfg_scale: 1.0
+        num_steps: 1
+        inversion_guidance: null
+        guidance: null
+        time_shift: 1.0
+
+# Checkpoints
+checkpoints:
+    resume_checkpoint_path: "stock"
+    weights: "ema"
+    samples_dir: "samples/piebench"
+    per_proc_batch_size: 5
+    save_images: True
+
+# Distributed Training
+distributed:
+rank:
+local_rank:
+world_size:
+dist_url:
+dist_backend:

@@ -1,0 +1,69 @@
+# Basic
+project_name: "Improved-Mean-Flows"
+method_name: "training"
+dataset_name: "sd3"
+experiment_name: "jbifm-p0.75"
+
+# Data
+data:
+    data_dir: "datasets/mscoco_sd3"
+    resolution: 512
+    split: "dev"
+    real_image_dir: "datasets/mscoco/val2017"
+
+# Model
+model:
+    model_name: "MF_SD3"
+    model_arguments:
+        pretrained_model_name_or_path: "checkpoints/pretrained_models/stable-diffusion-3-medium-diffusers"
+        lora_rank: 256
+        lora_alpha: 256
+        lora_dropout: 0.0
+        lora_target_modules: [
+            "to_q", "to_k", "to_v", "to_out.0",
+            "proj_in", "proj_out", "proj", "linear",
+            "ff.net.0.proj", "ff.net.2",
+            "linear_1", "linear_2"
+        ]
+        lora_exclude_modules: [
+            "interval_embedder.h_embedder.linear_1",
+            "interval_embedder.h_embedder.linear_2",
+            "guidance_embedder.linear_1",
+            "guidance_embedder.linear_2"
+        ]
+        lora_init: "default"
+        timestep_scale: 1000.0
+        base_dtype: "bfloat16"
+        embed_t: False
+        interval_init: "zero"
+        guidance_embed: True
+
+# Sampler
+sampler:
+    sampler_name: "sd3_sampler"
+    sampler_arguments:
+        cfg_scale: 1.0
+        num_steps: 4
+        guidance: 4.0
+        time_shift: 3.0
+
+# Checkpoints
+checkpoints:
+    logs_dir: "logs/sd3"
+    global_seed: 0
+    resume_checkpoint_path: "checkpoints/sd3/p0.75/jbifm_0032000.pt"
+    weights: "ema"
+    samples_dir: "samples/sd3/coco5k"
+    per_proc_batch_size: 4
+    num_fid_samples: 5000
+    generate_samples: True
+    compute_metrics: True
+    compute_fid: True
+
+# Distributed Training
+distributed:
+rank:
+local_rank:
+world_size:
+dist_url:
+dist_backend:
