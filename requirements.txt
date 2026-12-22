@@ -6,7 +6,7 @@ torchvision==0.25.0
 # Training
 accelerate==1.14.0
 diffusers==0.41.0
-transformers==5.12.1
+transformers==5.25.0
 peft==0.19.1
 timm==1.0.27
 wandb==0.29.0
